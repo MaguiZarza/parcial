@@ -1,12 +1,20 @@
-# Entorno virtual
-venv/
-
-# Archivos compilados de Python
-__pycache__/
+# Python
 *.pyc
+__pycache__/
+*.pyo
+*.pyd
+*.swp
+*.swo
 
-# Base de datos local de SQLite
+# Environment
+venv/
+venvp2z/
+.env
+
+# Django
 db.sqlite3
+/staticfiles/
+*.log
 
-# Archivos estáticos recolectados (Django collectstatic)
-staticfiles/
+# VS Code
+.vscode/
