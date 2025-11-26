@@ -1,19 +1,25 @@
 """
-Django settings for parcial project - Production version
+Django settings for parcial project - PythonAnywhere Production version
 """
 
 import os
 from pathlib import Path
 
+# ----------------------
 # Base directory
+# ----------------------
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# ----------------------
 # SECURITY
+# ----------------------
 SECRET_KEY = os.environ.get('SECRET_KEY', 'unsafe-default-secret-key')
 DEBUG = False
-ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'tudominio.onrender.com').split(',')
+ALLOWED_HOSTS = ['tuproject.pythonanywhere.com']  
 
+# ----------------------
 # Application definition
+# ----------------------
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -29,7 +35,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',  # Para servir archivos estáticos en producción
+    'whitenoise.middleware.WhiteNoiseMiddleware',  
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -58,15 +64,19 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'parcial.wsgi.application'
 
-# Database - usar SQLite en producción simple, pero se recomienda Postgres en Render
+# ----------------------
+# Database
+# ----------------------
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3', 
     }
 }
 
+# ----------------------
 # Password validation
+# ----------------------
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
@@ -74,24 +84,32 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
+# ----------------------
 # Internationalization
+# ----------------------
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_L10N = True
 USE_TZ = True
 
+# ----------------------
 # Static files
+# ----------------------
 STATIC_URL = '/static/'
-STATIC_ROOT = BASE_DIR / 'staticfiles'  # Para collectstatic
-STATICFILES_DIRS = [BASE_DIR / 'static']  # Archivos locales
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATICFILES_DIRS = [BASE_DIR / 'static']
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
-# Media
+# ----------------------
+# Media files
+# ----------------------
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-# Email configuration (variables de entorno)
+# ----------------------
+# Email configuration
+# ----------------------
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
 EMAIL_PORT = int(os.environ.get('EMAIL_PORT', 587))
@@ -99,14 +117,20 @@ EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'True') == 'True'
 EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 
+# ----------------------
 # Login / Logout
+# ----------------------
 LOGIN_REDIRECT_URL = 'dashboard'
 LOGOUT_REDIRECT_URL = 'login'
 
+# ----------------------
 # Django sites framework
+# ----------------------
 SITE_ID = 1
 
+# ----------------------
 # Seguridad extra para producción
+# ----------------------
 SECURE_BROWSER_XSS_FILTER = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SESSION_COOKIE_SECURE = True
