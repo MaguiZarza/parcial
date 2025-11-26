@@ -1,0 +1,12 @@
+# Entorno virtual
+venv/
+
+# Archivos compilados de Python
+__pycache__/
+*.pyc
+
+# Base de datos local de SQLite
+db.sqlite3
+
+# Archivos estáticos recolectados (Django collectstatic)
+staticfiles/
